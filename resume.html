@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>曾俊豪的个人简历</title>
+    <!-- 引入CSS样式文件 -->
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入图标库（用于导航和联系方式图标） -->
+    <link rel="icon" href="./images/favicon.ico">
+    <link rel="stylesheet" href="favicon.ico">
+</head>
+<body>
+    <!-- 首页全屏展示 -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="name">曾俊豪</h1>
+            <p class="title">机械工程·研发工程师</p>
+            <button class="scroll-down-btn" onclick="scrollToNextSection()">
+                <span>向下滚动</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav id="navbar" class="navbar">
+        <ul class="nav-list">
+            <li><a href="#about" class="nav-link" data-section="about">关于我</a></li>
+            <li><a href="#skills" class="nav-link" data-section="skills">专业技能</a></li>
+            <li><a href="#experience" class="nav-link" data-section="experience">经历</a></li>
+            <li><a href="#competitions" class="nav-link" data-section="competitions">竞赛经历</a></li>
+            <li><a href="#projects" class="nav-link" data-section="projects">科研项目</a></li>
+            <li><a href="#contact" class="nav-link" data-section="contact">联系方式</a></li>
+        </ul>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="content">
+        <!-- 关于我部分 -->
+        <section id="about" class="section">
+            <h2 class="section-title">关于我</h2>
+            <h2 class="section-title-en">About me</h2>
+            <div class="about-container">
+                <div class="about-text">
+                    <p>您好！我是一名机械工程和真空技术专业背景的研发工程师，专注于机械设备的设计与研发工作。</p>
+                    <p>具备扎实的机械设计理论基础和丰富的项目实战经验。</p>
+                    <button class="cv-btn" onclick="printToPDF()">
+                        <i class="fas fa-download"></i> 下载简历
+                    </button>
+                </div>
+                
+                <!-- 个人照片轮播 -->
+                <div class="about-photos">
+                    <div class="photo-carousel">
+                        <div class="carousel-track">
+                            <!-- 第一张照片占位 -->
+                            <div class="carousel-slide">
+                                <div class="img-placeholder">
+                                    <i class="fas fa-user"></i>
+                                    <img src="./image/曾俊豪-正装照片(压缩)(1).jpg">
+                                    <!-- 后续替换为: <img src="photo1.jpg" alt="个人照片1"> -->
+                                </div>
+                            </div>
+                            
+                            <!-- 第二张照片占位 -->
+                            <div class="carousel-slide">
+                                <div class="img-placeholder">
+                                    <i class="fas fa-user"></i>
+                                    <p>个人照片2</p>
+                                    <!-- 后续替换为: <img src="photo2.jpg" alt="个人照片2"> -->
+                                </div>
+                            </div>
+                            
+                            <!-- 第三张照片占位 -->
+                            <div class="carousel-slide">
+                                <div class="img-placeholder">
+                                    <i class="fas fa-user"></i>
+                                    <p>个人照片3</p>
+                                    <!-- 后续替换为: <img src="photo3.jpg" alt="个人照片3"> -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 轮播控制按钮 -->
+                        <button class="carousel-control prev" onclick="changeSlide(-1)"></button>
+                        <button class="carousel-control next" onclick="changeSlide(1)"></button>
+                        
+                        <!-- 轮播指示器 -->
+                        <div class="carousel-dots">
+                            <span class="dot active" onclick="goToSlide(0)"></span>
+                            <span class="dot" onclick="goToSlide(1)"></span>
+                            <span class="dot" onclick="goToSlide(2)"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 专业技能部分 -->
+        <section id="skills" class="section">
+            <h2 class="section-title">专业技能</h2>
+            <h2 class="section-title-en">Professional skills</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>机械设备整机及零部件设计和研发</h3>
+                    <ul class="skill-list">
+                        <!-- 预留图标位置，可替换为专业相关图标 -->
+                        <li><span class="skill-icon"><img src="./image/solidworks.jpg"></span> SolidWorks</li>
+                        <li><span class="skill-icon"><img src="./image/CAD.png"></span> CAD绘图及配合公差</li>
+                        <li><span class="skill-icon"><img src="./image/wangzhanshezhi.png"></span> Motion运动仿真</li>
+                        <li><span class="skill-icon"><img src="./image/opt_ANSYS-44.png"></span> Workbench仿真</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>数据处理</h3>
+                    <ul class="skill-list">
+                        <li><span class="skill-icon"><img src="./image/icon_python.png"></span> Python</li>
+                        <li><span class="skill-icon"><img src="./image/曲线图.png"></span> Origin</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 经历部分（教育经历和工作经历合并） -->
+        <section id="experience" class="section">
+            <h2 class="section-title">经历</h2>
+            <h2 class="section-title-en">Career</h2>
+            
+            <!-- 经历切换标签 -->
+            <div class="experience-tabs">
+                <button class="tab-btn active" data-tab="education">教育经历</button>
+                <button class="tab-btn" data-tab="work">工作经历</button>
+            </div>
+            
+            <!-- 经历内容区域 -->
+            <div class="experience-content">
+                <!-- 教育经历 -->
+                <div class="tab-content active" id="education-content">
+                    <div class="education-container">
+                        <div class="education-timeline">
+                            <!-- 硕士阶段 -->
+                            <div class="timeline-item">
+                                <div class="timeline-icon">
+                                    <!-- 预留学士帽图标位置 -->
+                                    <div class="icon-placeholder">
+                                        <i class="fas fa-graduation-cap"></i>
+                                    </div>
+                                </div>
+                                <div class="timeline-content">
+                                    <h3><span class="skill-icon"><img src="./image/硕士.png"></span>  研究生 机械工程(0820) 工学硕士</h3>
+                                    <h3><span class="institution"><img src="./image/学校.png"></span>  广西科技大学</h3>
+                                    <h3></span>  -广西汽车零部件与整车技术重点实验室</h3>
+                                    <h3></span>  -丘陵山地农业机械化与智能化装备创新研究中心</h3>
+                                    <h3><span class="major"><img src="./image/放大镜.png"></span>  研究方向：丘陵山地智能农机装备及关键零部件</h3>
+                                    <h3><span class="period"><img src="./image/calendar.png"></span>  2020-2023</h3>
+                                </div>
+                            
+                            </div>
+                            
+                            <!-- 本科阶段 -->
+                            <div class="timeline-item">
+                                <div class="timeline-icon">
+                                    <!-- 预留学士帽图标位置 -->
+                                    <div class="icon-placeholder">
+                                        <i class="fas fa-graduation-cap"></i>
+                                    </div>
+                                </div>
+                                <div class="timeline-content">
+                                    <h3><span class="skill-icon"><img src="./image/硕士.png"></span> 本科 车辆工程 工学学士</h3>
+                                    <h3><span class="institution"><img src="./image/学校.png"></span>  广西科技大学</h3>
+                                    <h3><span class="period"><img src="./image/calendar.png"></span>  2016-2020</h3>
+                                </div>
+                             
+                            </div>
+                            
+                            <!-- 学术论文 -->
+                            <div class="publications">
+                                <h3>在校期间发表学术论文</h3>
+                                <ul class="pub-list">
+                                    <li>[1] 曾俊豪, 高巧明, 黄贵东, 等. 一种果园除草底盘设计与仿真[J]. 广西科技大学学报, 2021, 32(03):53-59+66.</li>
+                                    <li>[2] 高巧明, 曾俊豪, 赵鹏飞, 等. 丘陵山地遥控混动式履带割草机设计与性能试验[J]. 中国农机化学报</li>
+                                    <li>[3] 赵鹏飞, 高巧明, 曾俊豪, 等. 丘陵山地智能混动割草机控制系统设计[J]. 中国农机化学报</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- 专利 -->
+                            <div class="patents">
+                                <h3>在校期间申请专利</h3>
+                                <ul class="patent-list">
+                                    <li>[1] 实用新型专利：一种整体可升降式混合动力割草机</li>
+                                    <li>[2] 实用新型专利：一种除草机皮带快换机构及除草机</li>
+                                    <li>[3] 实用新型专利：一种可原地转向的差速转向机构</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- 教育经历右侧图片区域 -->
+                        <div class="education-images">
+                            <div class="img-placeholder">
+                                <i class="fas fa-book"></i>
+                                <img src="./image/volumn_20240521145247.jpg">
+                                <h3>当选为2024年 第45卷 第5期封面</h3>
+                                <!-- 后续替换为: <img src="journal1.jpg" alt="期刊图片1"> -->
+                            </div>
+                            <!-- <div class="img-placeholder">
+                                <i class="fas fa-book"></i>
+                                <p>期刊图片2</p>
+                                <!-- 后续替换为: <img src="journal2.jpg" alt="期刊图片2"> -->
+                            <!-- </div>
+                            <div class="img-placeholder">
+                                <i class="fas fa-file-alt"></i>
+                                <p>专利证书</p>
+                                <!-- 后续替换为: <img src="patent.jpg" alt="专利证书"> -->
+                            <!-- </div> --> 
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 工作经历 -->
+                <div class="tab-content" id="work-content">
+                    <div class="work-timeline">
+                        <!-- 工作经历 -->
+                        <div class="timeline-item">
+                            <div class="timeline-icon">
+                                <!-- 预留工程师图标位置 -->
+                                <div class="icon-placeholder">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                            </div>
+                            <div class="timeline-content">
+                                <h3>技术研发工程师</h3>
+                                <p class="company">中国科学院沈阳科学仪器股份有限公司<br>真空干泵事业部 -- 技术研发部</p>
+                                <p class="period">2023-至今</p>
+                                
+                                <!-- 工作业绩 -->
+                                <h4 class="work-subtitle">工作业绩</h4>
+                                <ul class="achievements">
+                                    <li>1. 参与国内最新一代用于半导体苛刻工艺干式真空泵研发</li>
+                                    <div class="img-placeholder work-img">
+                                        <i class="fas fa-certificate"></i>
+                                        <p>研发照片</p>
+                                        <!-- 后续替换为: <img src="vacuum-seminar.jpg" alt="真空技术研讨会证书"> -->
+                                    </div>
+                                    <li>2. 基于Python语言开发真空抽气计算程序，获公司创新奖</li>
+                                    <div class="img-placeholder work-img">
+                                        <i class="fas fa-certificate"></i>
+                                        <p>获奖奖状</p>
+                                        <!-- 后续替换为: <img src="vacuum-seminar.jpg" alt="真空技术研讨会证书"> -->
+                                    </div>
+                                </ul>
+                                
+                                <!-- 继续教育 -->
+                                <h4 class="work-subtitle">继续学习和提升</h4>
+                                <ul class="achievements">
+                                    <li>参加东北大学第二十一届《真空技术》能力提升研讨会</li>
+                                    <div class="img-placeholder work-img">
+                                        <i class="fas fa-certificate"></i>
+                                        <img src="./image/东北大学真空培训证书-2025.8.8_01(1).jpg">
+                                        <!-- 后续替换为: <img src="vacuum-seminar.jpg" alt="真空技术研讨会证书"> -->
+                                    </div>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 竞赛经历部分 -->
+        <section id="competitions" class="section">
+            <h2 class="section-title">竞赛经历</h2>
+            <div class="competitions-carousel carousel">
+                <div class="carousel-track">
+                    <!-- 竞赛1 -->
+                    <div class="carousel-item">
+                        <div class="competition-content">
+                            <h3>第七届全国大学生“互联网+”创新创业大赛区级铜奖（第一负责人）</h3>
+                            <div class="img-placeholder competition-img">
+                                <i class="fas fa-trophy"></i>
+                                <img src="./image/互联网加铜奖(1).jpg">
+                                <!-- 后续替换为: <img src="competition1.jpg" alt="互联网+创新创业大赛获奖"> -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 竞赛2 -->
+                    <div class="carousel-item">
+                        <div class="competition-content">
+                            <h3>第十届“挑战杯”大学生课外学术作品竞赛区级三等奖（第一负责人）</h3>
+                            <div class="img-placeholder competition-img">
+                                <i class="fas fa-trophy"></i>
+                                <img src="./image/挑战杯证明材料(1).jpg">
+                                <!-- 后续替换为: <img src="competition2.jpg" alt="挑战杯竞赛获奖"> -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 竞赛3 -->
+                    <div class="carousel-item">
+                        <div class="competition-content">
+                            <h3>“兆易创新杯”第十七届中国研究生电子设计竞赛华南赛区二等奖（团体）</h3>
+                            <div class="img-placeholder competition-img">
+                                <i class="fas fa-trophy"></i>
+                                <img src="./image/研电赛华南赛区二等奖_00(1).png">
+                                <!-- 后续替换为: <img src="competition3.jpg" alt="研究生电子设计竞赛获奖"> -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 如需添加更多竞赛经历，复制以下代码并修改内容 -->
+                    <!--
+                    <div class="carousel-item">
+                        <div class="competition-content">
+                            <p>竞赛名称和获奖情况</p>
+                            <div class="img-placeholder competition-img">
+                                <i class="fas fa-trophy"></i>
+                                <p>获奖图片</p>
+                                <!-- 后续替换为: <img src="competition4.jpg" alt="竞赛名称"> -->
+                            <!--</div>
+                        </div>
+                    </div>
+                    -->
+                </div>
+                
+                <!-- 轮播控制按钮 -->
+                <button class="carousel-control prev"></button>
+                <button class="carousel-control next"></button>
+                
+                <!-- 轮播指示器 -->
+                <div class="carousel-indicators"></div>
+            </div>
+        </section>
+
+        <!-- 科研项目经历部分 -->
+        <section id="projects" class="section">
+            <h2 class="section-title">在校科研项目经历</h2>
+            <div class="projects-carousel carousel">
+                <div class="carousel-track">
+                    <!-- 项目1 -->
+                    <div class="carousel-item">
+                        <div class="project-content">
+                            <h3>4.1 工信部项目（丘陵山地高性能动力平台模块化）的子项目攻关和研发</h3>
+                            <div class="project-details">
+                                <div class="project-col">
+                                    <h4>S&T（背景）</h4>
+                                    <p>针对广西丘陵山地适用的拖拉机品种少、功能少和通过性差的问题，联合广科大、华南农大、广东所、惠来宝等单位研制多种作业机具的多功能平台，补齐山地高性能小型农机装备类型少的短板</p>
+                                </div>
+                                <div class="project-col">
+                                    <h4>A（行动）</h4>
+                                    <p>1. 研发和科研项目攻关，参与方案讨论、撰写项目申报书初稿；<br>
+                                    2. 重新设计作业机构，解决传统农机装备关键作业机构电动化升级和应用难点；<br>
+                                    3. 3D设计、2D出图和制作物料BOM；<br>
+                                    4. 项目样机组装以及性能调试，解决样机上出现的问题，拿样机去进行试验，记录试验数据，改进设计等</p>
+                                </div>
+                                <div class="project-col">
+                                    <h4>R（成果）</h4>
+                                    <p>已生产制造出项目实体样机，进行实地试验和试验数据，撰写多项专利和论文</p>
+                                </div>
+                            </div>
+                            <div class="img-placeholder project-img">
+                                <i class="fas fa-project-diagram"></i>
+                                <img src="./image/media3.gif">
+                                <!-- 后续替换为: <img src="project1.jpg" alt="工信部项目图片"> -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 项目2 -->
+                    <div class="carousel-item">
+                        <div class="project-content">
+                            <h3>4.2 丘陵山地无人割草机器人</h3>
+                            <div class="project-details">
+                                <div class="project-col">
+                                    <h4>S&T（背景）</h4>
+                                    <p>为丰富15~25°坡地以上的电动机器人系列产品，结合现有电动化技术和智能技术研发一款智能履带式割草机器人</p>
+                                </div>
+                                <div class="project-col">
+                                    <h4>A（行动）</h4>
+                                    <p>作为本项目负责人，负责研制丘陵山地无人割草机器人，包括前期项目申报书的撰写，资料收集，三维建模，整机装配和调试，基于stm32开发板进行无人遥控割草机的遥控、电机控制程序编程，整机试验改进以及成果总结与发表</p>
+                                </div>
+                                <div class="project-col">
+                                    <h4>R（成果）</h4>
+                                    <p>本项目成功申报柳州市博士联合会软科课题并完成结题（5万元经费）；项目开发资料；实体样机；论文和专利；多项学科竞赛获奖</p>
+                                </div>
+                            </div>
+                            <div class="img-placeholder project-img">
+                                <i class="fas fa-robot"></i>
+                                <img src="./image/image24.GIF">
+                                <!-- 后续替换为: <img src="project2.jpg" alt="无人割草机器人项目图片"> -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 如需添加更多科研项目，复制以下代码并修改内容 -->
+                    <!--
+                    <div class="carousel-item">
+                        <div class="project-content">
+                            <h3>项目名称</h3>
+                            <div class="project-details">
+                                <div class="project-col">
+                                    <h4>S&T（背景）</h4>
+                                    <p>项目背景描述</p>
+                                </div>
+                                <div class="project-col">
+                                    <h4>A（行动）</h4>
+                                    <p>个人在项目中的行动和贡献</p>
+                                </div>
+                                <div class="project-col">
+                                    <h4>R（成果）</h4>
+                                    <p>项目成果描述</p>
+                                </div>
+                            </div>
+                            <div class="img-placeholder project-img">
+                                <i class="fas fa-project-diagram"></i>
+                                <p>项目图片</p>
+                                <!-- 后续替换为: <img src="project3.jpg" alt="项目名称图片"> -->
+                            <!--</div>
+                        </div>
+                    </div>
+                    -->
+                </div>
+                
+                <!-- 轮播控制按钮 -->
+                <button class="carousel-control prev"></button>
+                <button class="carousel-control next"></button>
+                
+                <!-- 轮播指示器 -->
+                <div class="carousel-indicators"></div>
+            </div>
+        </section>
+
+        <!-- 联系方式部分 -->
+        <section id="contact" class="section">
+            <h2 class="section-title">联系方式</h2>
+            <div class="contact-container">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <p>电话：<span>18807749326（微信同号）</span></p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>邮箱：<span>待补充</span></p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>地址：<span>江苏·南通</span></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>© 2025 曾俊豪个人简历 | 机械工程·研发工程师</p>
+    </footer>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="script.js"></script>
+</body>
+</html>
